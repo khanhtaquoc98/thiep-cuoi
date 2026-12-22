@@ -322,7 +322,7 @@ form .o select{display:block;width:100%;min-height:46px;margin-top:.2rem;font:40
 .mo-rong>div{overflow:hidden;min-height:0;display:grid;gap:1.1rem}
 .so-tron{display:flex;gap:.45rem;padding:2px}.so-tron label{position:relative}
 .so-tron input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.so-tron span{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d9c9ae;border-radius:50%;background:#fffdf8;font:400 1.05rem var(--hien);letter-spacing:0;color:var(--chu);transition:background .2s,color .2s,opacity .2s}
+.so-tron span{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d9c9ae;border-radius:50%;background:#fffdf8;font:400 1.15rem/1 var(--hien);font-variant-numeric:lining-nums;letter-spacing:0;color:var(--chu);transition:background .2s,color .2s,opacity .2s}
 .so-tron :checked+span{background:var(--do);color:var(--sang);border-color:var(--do)}.so-tron :disabled+span{opacity:.35}.so-tron :focus-visible+span{outline:3px solid var(--do-tuoi);outline-offset:2px}
 form .dac{justify-self:center}
 .ket-qua:empty{display:none}

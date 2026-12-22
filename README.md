@@ -22,7 +22,7 @@ function doPost(e) {
 }
 ```
 
-   Các cột lần lượt là: thời gian, tên, có đến không, khách của ai, số người, số bé, quan hệ, cần chuẩn bị, lời nhắn.
+   Các cột lần lượt là: thời gian, tên, có đến không, khách của ai, số người lớn, số bé (tính riêng), quan hệ, cần chuẩn bị, lời nhắn.
 
 2. Triển khai > Ứng dụng web, chọn thực thi bằng tài khoản của bạn và cho phép "Bất kỳ ai" truy cập.
 3. Dán link nhận được (kết thúc bằng `/exec`) vào `noiNhanXacNhan` trong `config.js`, rồi gửi thử một lần và kiểm tra Sheet.

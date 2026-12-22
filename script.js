@@ -660,14 +660,13 @@
     $(cho2).append(the("label", "", o, the("span", "", String(v))));
   });
   tron("soNguoi", "soNguoi", [1, 2, 3, 4, 5]); tron("treEm", "treEm", [0, 1, 2, 3, 4]);
-  const capNhat = () => { // chọn "Mình sẽ đến" thì mở thêm câu hỏi; số bé luôn ít hơn số người
-    const den = form.thamDu.value === "Có", n = Number(form.soNguoi.value);
+  const capNhat = () => { // chọn "Mình sẽ đến" thì mở thêm câu hỏi
+    const den = form.thamDu.value === "Có";
     $("moRong").classList.toggle("mo", den); $("moRong").inert = !den;
-    form.treEm.forEach((o) => { o.disabled = Number(o.value) >= n; if (o.disabled && o.checked) form.treEm[0].checked = true; });
   };
   form.addEventListener("change", capNhat); capNhat();
   const chuaGui = (chu, d) => {
-    const nd = `Hồi âm dự cưới ${DOI}\nTên: ${d.ten}\nTham dự: ${d.thamDu}\nKhách của: ${d.khachCua || "không ghi"}\nSố người: ${d.soNguoi}\nTrẻ em: ${d.treEm}\nQuan hệ: ${d.quanHe || "không ghi"}\nCần chuẩn bị: ${d.yeuCau || "không"}\nLời nhắn: ${d.loiNhan || "không có"}`;
+    const nd = `Hồi âm dự cưới ${DOI}\nTên: ${d.ten}\nTham dự: ${d.thamDu}\nKhách của: ${d.khachCua || "không ghi"}\nNgười lớn: ${d.soNguoi}\nTrẻ em: ${d.treEm}\nQuan hệ: ${d.quanHe || "không ghi"}\nCần chuẩn bị: ${d.yeuCau || "không"}\nLời nhắn: ${d.loiNhan || "không có"}`;
     const n = nut("vien", "Chép nội dung", () => chep(nd, n));
     kq.className = "ket-qua"; kq.replaceChildren(the("p", "", chu), n);
     kq.scrollIntoView({ block: "center" });
