@@ -167,6 +167,7 @@
 
   /* ---- Chữ dùng chung ---- */
   const khach = (new URLSearchParams(location.search).get("khach") || "").trim().slice(0, 60);
+  const maKhach = (/^[GT]\d{1,4}$/.exec(new URLSearchParams(location.search).get("ma") || "") || [""])[0]; // mã trong Google Sheet, để ghép hồi âm đúng người
   const tenDu = (k) => (C.tenDayDu && C.tenDayDu[k]) || C[k];
   tatCa("[data-ten]", (e) => { e.textContent = tenDu(e.dataset.ten); });
   tatCa("[data-t]", (e) => { e.textContent = C[e.dataset.t]; });
@@ -674,6 +675,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const d = { ten: "", thamDu: "", khachCua: "", soNguoi: "0", treEm: "0", quanHe: "", loiNhan: "", ...Object.fromEntries(new FormData(form)) };
+    d.ma = maKhach;
     d.yeuCau = new FormData(form).getAll("yeuCau").join(", ");
     if (d.thamDu === "Không") Object.assign(d, { soNguoi: "0", treEm: "0", quanHe: "", yeuCau: "" });
     if (!C.noiNhanXacNhan) { chuaGui(`Hồi âm chưa được gửi, vì thiệp chưa có nơi nhận. Bạn chép nội dung rồi nhắn cho ${C.chuRe} hoặc ${C.coDau} nhé.`, d); return; }
