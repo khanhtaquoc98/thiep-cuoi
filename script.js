@@ -212,8 +212,10 @@
 
   /* ---- Thư ---- */
   const suKien = C.suKien.map((s) => ({ ...s, ngay: s.ngay || C.ngayCuoi }));
+  // "Ông Phêrô Tạ Quang Điện" -> "Ông" một dòng, tên một dòng không ngắt
+  const tachTen = (v) => { const m = /^(Ông|Bà)\s+(.+)$/.exec(v || ""); return m ? [m[1], the("span", "ten-lien", m[2])] : null; };
   [["Nhà trai", C.nhaTrai], ["Nhà gái", C.nhaGai]].forEach(([t, n]) =>
-    $("chaMe").append(the("div", "", the("p", "nhan", t), the("p", "", hoac(n.cha, "tên cha")), the("p", "", hoac(n.me, "tên mẹ")))));
+    $("chaMe").append(the("div", "", the("p", "nhan", t), the("p", "", ...(tachTen(n.cha) || [hoac(n.cha, "tên cha")])), the("p", "", ...(tachTen(n.me) || [hoac(n.me, "tên mẹ")])))));
   suKien.forEach((s) => {
     const d = docNgay(s.ngay);
     $("thuBuoi").append(the("div", "hang", the("h3", "", s.ten),
@@ -300,9 +302,10 @@
 
   /* ---- Cô dâu, chú rể, câu chuyện ---- */
   const polaroid = (k, chu) => the("figure", "polaroid", k, the("figcaption", "", chu));
+  const conCua = (v, muc) => { const t = tachTen(v); return t ? [t[0].toLowerCase(), t[1]] : [hoac(v, muc)]; };
   [["Chú rể", tenDu("chuRe"), C.nhaTrai, C.chanDung.chuRe, "re"], ["Cô dâu", tenDu("coDau"), C.nhaGai, C.chanDung.coDau, "dau"]].forEach(([vai, ten, nha, x, mau]) =>
     $("doi").append(the("div", "", polaroid(khung(x.anh, "ảnh " + vai.toLowerCase(), mau), vai), the("p", "nhan", vai), the("h3", "", ten),
-      the("p", "", "Con ", hoac(nha.cha.replace(/^Ông /, "ông "), "tên cha"), " và ", hoac(nha.me.replace(/^Bà /, "bà "), "tên mẹ")),
+      the("p", "", "Con ", ...conCua(nha.cha, "tên cha"), " và ", ...conCua(nha.me, "tên mẹ")),
       the("p", x.gioiThieu ? "tay" : "", hoac(x.gioiThieu, "một câu giới thiệu")))));
   $("h-chuyen").append(C.chuyen.tieuDe || "Hành trình của hai đứa");
   $("chuyen").append(polaroid(khung(C.chuyen.anh, "ảnh"), C.chuyen.chuThich || "ngày ấy"),

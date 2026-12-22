@@ -37,8 +37,8 @@ window.THIEP = {
   // banDo: link Google Maps, có thể để trống (thiệp tự tìm theo địa chỉ)
   suKien: [
     { ten: "Lễ cưới", trenLich: "Lễ tại nhà thờ", ngay: "2027-06-18", gio: "17:00", noi: "Giáo xứ Phước Vĩnh", diaChi: "Phú Giáo, TP. Hồ Chí Minh", banDo: "" },
-    { ten: "Tiệc cưới nhà gái", trenLich: "Tiệc nhà gái", cua: "Nhà gái", ngay: "2027-06-19", gio: "11:00", noi: "", diaChi: "", banDo: "" },
-    { ten: "Tiệc cưới nhà trai", trenLich: "Tiệc nhà trai", cua: "Nhà trai", ngay: "2027-06-20", gio: "11:00", noi: "", diaChi: "", banDo: "" },
+    { ten: "Tiệc cưới nhà gái", trenLich: "Tiệc nhà gái", cua: "Nhà gái", ngay: "2027-06-19", gio: "11:00", noi: "Nhà hàng Thanh Lễ", diaChi: "Phú Giáo, TP. Hồ Chí Minh", banDo: "" },
+    { ten: "Tiệc cưới nhà trai", trenLich: "Tiệc nhà trai", cua: "Nhà trai", ngay: "2027-06-20", gio: "11:00", noi: "Nhà hàng Bỏ Ngỏ", diaChi: "TP. Hồ Chí Minh", banDo: "" },
   ],
 
   // Lịch trình trong ngày: tên các mục là gợi ý, sửa / thêm / xoá tuỳ ý.

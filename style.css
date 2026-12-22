@@ -47,6 +47,7 @@ h3{font:500 1.25rem/1.3 var(--hien);color:var(--chu)}
 .ten{font:400 1.85rem/1.2 var(--hien);color:var(--sang);display:flex;align-items:center;justify-content:center;gap:.38em;white-space:nowrap}
 .ten em{color:#e4526b;font-size:.78em;line-height:1;display:flex}.ten .dau-tim{width:1em;height:1em}
 .ten.nho{font-size:1.62rem;margin:1.2rem 0}
+.ten-lien{display:block;white-space:nowrap}
 .giay .ten{color:var(--chu)}.giay .ten em{color:#c4213f}
 .can-dien{display:inline-block;padding:0 .4em;border:1px dashed var(--do-tuoi);border-radius:3px;background:#fff1c4;color:#6b1414;font:500 .75rem/1.65 var(--doc);letter-spacing:0;text-transform:none}
 
