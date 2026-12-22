@@ -115,7 +115,7 @@
   const veTem = () => {
     const ds = Object.entries(TEM);
     $("tem").replaceChildren(...ds.map(([k, [ten, h]]) => the("li", co.has(k) ? "co" : "", the("i", "", hinh(h)), ten)));
-    $("theTem").firstChild.textContent = `Thẻ tem ${co.size}/6`;
+    $("theTem").firstChild.replaceChildren(the("em", "", "Thẻ tem "), `${co.size}/6`);
     $("theTem").lastChild.replaceChildren(...ds.map(([k]) => the("i", co.has(k) ? "co" : "")));
     $("dsTem").replaceChildren(...ds.map(([k, [ten, h, chu, noi]]) => the("li", co.has(k) ? "co" : "", the("i", "", hinh(h)), the("div", "", the("h3", "", ten), the("p", "", chu)),
       co.has(k) ? the("span", "tick", "✓") : nut("choi", "Tới chơi", () => { $("bangTem").close(); cuonToi(document.querySelector(noi)); }))));
@@ -127,9 +127,14 @@
     co.add(k); veTem();
     try { localStorage.setItem(KHO, JSON.stringify([...co])); } catch { /* như trên */ }
     bao(the("i", "", hinh(TEM[k][1])), the("span", "", "Bạn nhận tem ", the("b", "", TEM[k][0]), ` · ${co.size}/6`));
+    giuThe = Date.now() + 3500; thuThe(); setTimeout(thuThe, 3600);
     if (!it) $("theTem").animate([{ transform: "rotate(5deg) scale(1)" }, { transform: "rotate(-5deg) scale(1.2)", offset: 0.4 }, { transform: "rotate(5deg) scale(1)" }], { duration: 650, easing: "ease-out" });
   };
   veTem();
+  // Rời bìa thì thẻ tem thu nhỏ để không che chữ, có tem mới thì mở ra một lúc
+  let giuThe = 0;
+  const thuThe = () => $("theTem").classList.toggle("nho", scrollY > innerHeight * 0.4 && Date.now() > giuThe);
+  addEventListener("scroll", thuThe, { passive: true });
   $("theTem").addEventListener("click", () => $("bangTem").showModal());
 
   /* ---- Bụi sáng và hình vẽ trôi chậm hơn trang khi cuộn ---- */
