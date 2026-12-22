@@ -21,3 +21,5 @@ Trang tĩnh, không cần cài đặt. Mở `index.html` là xem được.
 ## Sổ lưu bút
 
 Thiệp tự lấy lời chúc từ tab "Hồi âm" (chỉ tên và lời chúc). Muốn ẩn một lời chúc, gõ `x` vào cột "Ẩn khỏi thiệp" của dòng đó. Sửa `nhan-hoi-am.gs` xong phải dán lại vào Apps Script rồi vào Triển khai > Quản lý các tuỳ chọn triển khai > sửa > Phiên bản mới, để giữ nguyên link.
+
+Xem thử với lời chúc mẫu: thêm `?thu=1` vào cuối link thiệp.

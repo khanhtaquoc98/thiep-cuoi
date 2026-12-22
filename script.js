@@ -709,7 +709,21 @@
   let rongChuc = 0; // chữ xuống dòng khác đi khi đổi bề ngang, hoặc khi thiệp vừa mở, nên phải đo lại
   if ("ResizeObserver" in window) new ResizeObserver((e) => { const r = Math.round(e[0].contentRect.width); if (r && r !== rongChuc) { rongChuc = r; veChuc(); } }).observe($("loiChuc"));
   document.fonts?.ready.then(veChuc);
-  if (C.noiNhanXacNhan) fetch(C.noiNhanXacNhan).then((r) => r.json()).then((j) => {
+  // Mở thiệp với ?thu=1 để xem sổ lưu bút chạy bằng lời chúc mẫu, không đụng tới Google Sheet
+  const xemThu = new URLSearchParams(location.search).get("thu") === "1";
+  if (xemThu) {
+    dsChuc = [
+      ["Chúc hai em trăm năm hạnh phúc, sớm có tin vui nhé!", "Khách mẫu 1"],
+      ["Cưới vui nha hai bạn!", "Khách mẫu 2"],
+      ["Từ ngày đi tình nguyện chung tới giờ, cuối cùng cũng được ăn cưới hai đứa. Chúc hai bạn luôn thương nhau, nhường nhau và cùng nhau đi thật nhiều nơi.", "Khách mẫu 3"],
+      ["Mừng hạnh phúc hai cháu. Cô chú sẽ có mặt thật sớm!", "Khách mẫu 4"],
+      ["Thương hai đứa nhiều lắm.", "Khách mẫu 5"],
+      ["Chúc cô dâu chú rể ngày cưới thật vui, nhớ chụp với tụi mình một tấm nha.", "Khách mẫu 6"],
+      ["Trăm năm tình viên mãn, bạc đầu nghĩa phu thê.", "Khách mẫu 7"],
+      ["Hẹn gặp hai bạn ở tiệc cưới!", "Khách mẫu 8"],
+    ].map(([chu, ten]) => ({ chu, ten }));
+    veChuc();
+  } else if (C.noiNhanXacNhan) fetch(C.noiNhanXacNhan).then((r) => r.json()).then((j) => {
     if (!Array.isArray(j.loiChuc)) return;
     const co = new Set(dsChuc.map((l) => l.ten + "|" + l.chu));
     dsChuc = [...dsChuc, ...j.loiChuc.filter((l) => l.ten && l.chu && !co.has(l.ten + "|" + l.chu))]; veChuc();
