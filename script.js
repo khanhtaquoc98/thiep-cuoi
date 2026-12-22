@@ -19,6 +19,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const svg = (ten, tt, ...con) => { const e = document.createElementNS(NS, ten); for (const k in tt) e.setAttribute(k, tt[k]); e.append(...con); return e; };
   const hinh = (id) => svg("svg", { "aria-hidden": "true" }, svg("use", { href: "#" + id }));
+  const tim = () => { return svg("svg", { viewBox: "0 0 24 24", class: "dau-tim", "aria-hidden": "true" }, svg("path", { d: "M12 20.5C5.5 15.8 2.5 12.2 2.5 8.7 2.5 5.9 4.6 4 7 4c2.1 0 3.9 1.2 5 3 1.1-1.8 2.9-3 5-3 2.4 0 4.5 1.9 4.5 4.7 0 3.5-3 7.1-9.5 11.8z" })); }; // không dùng ký tự ♥ vì iPhone đổi thành emoji
   const hoac = (v, muc) => v || the("span", "can-dien", "Cần điền: " + muc);
   const hai = (n) => String(n).padStart(2, "0");
   const docNgay = (s) => new Date(s + "T00:00:00Z");
@@ -127,13 +128,11 @@
     co.add(k); veTem();
     try { localStorage.setItem(KHO, JSON.stringify([...co])); } catch { /* như trên */ }
     bao(the("i", "", hinh(TEM[k][1])), the("span", "", "Bạn nhận tem ", the("b", "", TEM[k][0]), ` · ${co.size}/6`));
-    giuThe = Date.now() + 3500; thuThe(); setTimeout(thuThe, 3600);
     if (!it) $("theTem").animate([{ transform: "rotate(5deg) scale(1)" }, { transform: "rotate(-5deg) scale(1.2)", offset: 0.4 }, { transform: "rotate(5deg) scale(1)" }], { duration: 650, easing: "ease-out" });
   };
   veTem();
-  // Rời bìa thì thẻ tem thu nhỏ để không che chữ, có tem mới thì mở ra một lúc
-  let giuThe = 0;
-  const thuThe = () => $("theTem").classList.toggle("nho", scrollY > innerHeight * 0.4 && Date.now() > giuThe);
+  // Rời bìa thì thẻ tem thu nhỏ để không che chữ, có tem mới thì chỉ nảy lên
+  const thuThe = () => $("theTem").classList.toggle("nho", scrollY > innerHeight * 0.4);
   addEventListener("scroll", thuThe, { passive: true });
   $("theTem").addEventListener("click", () => $("bangTem").showModal());
 
@@ -145,24 +144,31 @@
     tatCa("main section", (k) => {
       const lop = the("span", "bui"), trong = the("span");
       trong.dataset.px = ".1"; lop.setAttribute("aria-hidden", "true"); lop.append(trong);
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 9; i++) {
         const h = the("i"), c = 1.4 + Math.random() * 3.8;
         h.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${c}px;height:${c}px;opacity:${0.25 + Math.random() * 0.5}`;
         trong.append(h);
       }
       k.prepend(lop);
     });
-    const troi = [...document.querySelectorAll("[data-px]")].map((n) => ({ n, k: n.closest("section"), px: Number(n.dataset.px) }));
+    if ("IntersectionObserver" in window) {
+      const nhin = new IntersectionObserver((ds) => ds.forEach((d) => d.target.classList.toggle("xa", !d.isIntersecting)), { rootMargin: "80px 0px" });
+      tatCa("main section", (k) => nhin.observe(k));
+    }
+    // Trôi lệch khi cuộn chỉ bật trên máy có chuột: điện thoại phải vẽ lại cả phần ở mỗi nhịp cuộn
+    const troi = !matchMedia("(hover:hover)").matches ? [] : [...document.querySelectorAll("[data-px]")].map((n) => ({ n, k: n.closest("section"), px: Number(n.dataset.px) }));
     let cho1 = false;
     const dat = () => {
       cho1 = false;
       troi.forEach((o) => { const r = o.k.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) o.n.style.translate = `0 ${(-r.top * o.px).toFixed(1)}px`; });
     };
-    addEventListener("scroll", () => { if (!cho1) { cho1 = true; requestAnimationFrame(dat); } }, { passive: true });
+    if (troi.length) addEventListener("scroll", () => { if (!cho1) { cho1 = true; requestAnimationFrame(dat); } }, { passive: true });
   }
 
   /* ---- Chữ dùng chung ---- */
   const khach = (new URLSearchParams(location.search).get("khach") || "").trim().slice(0, 60);
+  const tenDu = (k) => (C.tenDayDu && C.tenDayDu[k]) || C[k];
+  tatCa("[data-ten]", (e) => { e.textContent = tenDu(e.dataset.ten); });
   tatCa("[data-t]", (e) => { e.textContent = C[e.dataset.t]; });
   tatCa("[data-khach]", (e) => { e.textContent = khach || "Bạn"; });
   tatCa("[data-viet-tat]", (e) => { e.textContent = `${C.chuRe[0]} & ${C.coDau[0]}`; });
@@ -241,7 +247,7 @@
     });
     o.setAttribute("aria-label", `Ngày ${so} tháng ${d.getUTCMonth() + 1}${tenBuoi ? ", " + tenBuoi : ""}`);
     if (!lui) {
-      const hop = the("span", "hop", the("b", "", so), the("small", "", THU[d.getUTCDay()]), the("em", "", "ngày cưới ♥"));
+      const hop = the("span", "hop", the("b", "", so), the("small", "", THU[d.getUTCDay()]), the("em", "", "ngày cưới ", tim()));
       const sao = svg("svg", { viewBox: "0 0 24 24", class: "sao", "aria-hidden": "true" }, svg("path", { d: SAO }));
       const vong = svg("svg", { viewBox: "0 0 100 100", preserveAspectRatio: "none", class: "vong", "aria-hidden": "true" },
         svg("path", { pathLength: 1, d: "M62 7C30 1 6 22 6 51c0 28 20 44 47 43 28-1 43-22 41-48C92 20 70 6 40 11" }));
@@ -294,7 +300,7 @@
 
   /* ---- Cô dâu, chú rể, câu chuyện ---- */
   const polaroid = (k, chu) => the("figure", "polaroid", k, the("figcaption", "", chu));
-  [["Chú rể", C.chuRe, C.nhaTrai, C.chanDung.chuRe, "re"], ["Cô dâu", C.coDau, C.nhaGai, C.chanDung.coDau, "dau"]].forEach(([vai, ten, nha, x, mau]) =>
+  [["Chú rể", tenDu("chuRe"), C.nhaTrai, C.chanDung.chuRe, "re"], ["Cô dâu", tenDu("coDau"), C.nhaGai, C.chanDung.coDau, "dau"]].forEach(([vai, ten, nha, x, mau]) =>
     $("doi").append(the("div", "", polaroid(khung(x.anh, "ảnh " + vai.toLowerCase(), mau), vai), the("p", "nhan", vai), the("h3", "", ten),
       the("p", "", "Con ", hoac(nha.cha.replace(/^Ông /, "ông "), "tên cha"), " và ", hoac(nha.me.replace(/^Bà /, "bà "), "tên mẹ")),
       the("p", x.gioiThieu ? "tay" : "", hoac(x.gioiThieu, "một câu giới thiệu")))));
@@ -607,7 +613,7 @@
         o.kim.style.transform = `rotate(${o.a}deg)`; o.n.setAttribute("aria-valuenow", Math.round(o.a));
       });
       const pt = xong ? 100 : Math.min(99, Math.round(100 * (1 - tong / 3)));
-      chu.textContent = xong ? "đúng màu rồi ♥" : `vẫn hơi ám ${tt.reduce((a, b) => (Math.abs(b.a) > Math.abs(a.a) ? b : a)).ten}…`;
+      chu.replaceChildren(...(xong ? ["đúng màu rồi ", tim()] : [`vẫn hơi ám ${tt.reduce((a, b) => (Math.abs(b.a) > Math.abs(a.a) ? b : a)).ten}…`]));
       $("khop").textContent = xong ? "Khớp màu 100%, tay nghề xịn quá!" : `Khớp màu ${pt}%`; $("thanhKhop").style.width = pt + "%";
     };
     const kiem = () => {
@@ -702,7 +708,7 @@
   if (!C.hienMungCuoi) { $("mungCuoi").hidden = true; $("nutQua").hidden = true; }
   tatCa("[data-mo-qua]", (b) => b.addEventListener("click", () => $("hopQua").showModal()));
   $("nutBiMat").addEventListener("click", () => {
-    const p = polaroid(khung(C.anhBiMat, "ảnh bí mật"), "tặng riêng bạn ♥");
+    const p = polaroid(khung(C.anhBiMat, "ảnh bí mật"), the("span", "", "tặng riêng bạn ", tim()));
     $("inMat").querySelector(".khe-mat").replaceChildren(p);
     $("inMat").hidden = false; $("nutBiMat").hidden = true; $("nhacTem").textContent = "Cảm ơn bạn đã chơi hết các trò!";
     cuonToi($("inMat"));

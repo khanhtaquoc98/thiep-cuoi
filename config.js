@@ -5,6 +5,8 @@
 window.THIEP = {
   chuRe: "Khánh",
   coDau: "Linh",
+  // Tên đầy đủ, hiện ở bìa, thư mời, phần cô dâu chú rể và lời cảm ơn
+  tenDayDu: { chuRe: "Quốc Khánh", coDau: "Hoài Linh" },
   ngayCuoi: "2027-06-20", // năm-tháng-ngày
 
   // Tên cha mẹ, ví dụ "Ông Nguyễn Văn A"
