@@ -357,7 +357,13 @@ dialog::backdrop{background:rgb(30 0 6/.78)}
 .bao>i{width:34px;height:34px;margin:-.35rem 0 -.35rem -.7rem}
 
 .giay-chuc{background:var(--giay);text-align:left;padding:1.2rem 1rem .9rem;margin-top:1.4rem;transform:rotate(1deg);box-shadow:0 5px 9px rgb(50 20 0/.25);position:relative;font:italic 400 .9375rem/1.55 var(--hien);color:var(--chu)}
-.giay-chuc:nth-child(even){transform:rotate(-1deg)}
+.giay-chuc:nth-child(even),.mieng:nth-child(even) .giay-chuc{transform:rotate(-1deg)}
+.giay-chuc p{overflow-wrap:anywhere}
+.mieng{padding:12px 6px 14px}.mieng .giay-chuc{margin:0}
+.mieng .giay-chuc p:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+#loiChuc.troi{position:relative;overflow:hidden;margin:1rem -6px 0}.troi .mieng{position:absolute;left:0;right:0;top:0;will-change:transform,opacity}
+#nutChuc{margin-top:1.1rem}
+#bangChuc{padding:1.6rem 1.25rem 1.8rem;background:#e9dfc4;overflow-x:hidden}#bangChuc .dong{position:sticky;float:right;top:-14px;right:0;margin:-14px -10px 0 0;z-index:3}#bangChuc h2{clear:both}
 .giay-chuc::before,.chuyen .polaroid::before{content:"";position:absolute;left:50%;top:-8px;width:34px;height:14px;margin-left:-17px;background:repeating-linear-gradient(90deg,#d98a94 0 5px,#f0c6c6 5px 9px);opacity:.85;transform:rotate(-3deg);z-index:2}
 
 /* ---- kết, tem ---- */
@@ -396,3 +402,4 @@ dialog::backdrop{background:rgb(30 0 6/.78)}
 @media(max-height:680px){.bia .duoi{display:none}}
 @media(max-height:710px){.vung-in{height:280px}.anh-in{width:168px;height:254px}.anh-in .anh{height:208px}.cong{top:52px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.ghi{font:italic 400 .85rem/1.5 var(--hien);margin:-.3rem 0 1rem;text-wrap:balance}

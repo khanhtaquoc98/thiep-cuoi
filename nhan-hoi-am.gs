@@ -2,7 +2,7 @@
 // Dán toàn bộ vào Google Sheet > Tiện ích mở rộng > Apps Script.
 // Hồi âm và lời chúc được ghi vào tab "Hồi âm", tab này tự tạo ở lần gửi đầu tiên.
 function doPost(e) {
-  const COT = ["Thời gian", "Mã", "Tên", "Tham dự", "Khách của", "Người lớn", "Số bé", "Quan hệ", "Cần chuẩn bị", "Lời chúc"];
+  const COT = ["Thời gian", "Mã", "Tên", "Tham dự", "Khách của", "Người lớn", "Số bé", "Quan hệ", "Cần chuẩn bị", "Lời chúc", "Ẩn khỏi thiệp"];
   const p = (e && e.parameter) || {};
   const tra = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
   if (!String(p.ten || "").trim()) return tra({ ok: false });
@@ -24,4 +24,20 @@ function doPost(e) {
     s.appendRow([new Date(), ma, chu(p.ten), chu(p.thamDu), chu(p.khachCua), so(p.soNguoi), so(p.treEm), chu(p.quanHe), chu(p.yeuCau), chu(p.loiNhan)]);
   } finally { khoa.releaseLock(); }
   return tra({ ok: true });
+}
+
+// Trả về lời chúc để dán lên thiệp. Chỉ gồm tên và lời chúc, không có số người hay thông tin khác.
+// Muốn ẩn một lời chúc: gõ x vào cột "Ẩn khỏi thiệp" của dòng đó.
+function doGet() {
+  const s = SpreadsheetApp.getActive().getSheetByName("Hồi âm");
+  const n = s ? s.getLastRow() - 1 : 0;
+  const da = {}, ds = [];
+  if (n > 0) {
+    s.getRange(2, 1, n, 11).getDisplayValues().reverse().forEach((d) => {
+      const ten = d[2].trim(), chu = d[9].trim(), khoa = ten + "|" + chu;
+      if (!ten || !chu || d[10].trim() || da[khoa] || ds.length >= 200) return;
+      da[khoa] = 1; ds.push({ ten: ten, chu: chu });
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, loiChuc: ds })).setMimeType(ContentService.MimeType.JSON);
 }

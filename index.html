@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@500;600&family=Ms+Madi&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -192,6 +192,7 @@
             <label class="chon"><input type="checkbox" name="yeuCau" value="Lối đi thuận tiện"><span>Lối đi dễ cho người lớn tuổi</span></label></fieldset>
         </div></div>
         <label class="o">Lời nhắn<textarea name="loiNhan" rows="3" maxlength="500" placeholder="Gửi đôi lời tới Khánh và Linh"></textarea></label>
+        <p class="ghi">Lời nhắn sẽ được dán trong Sổ lưu bút, khách khác cũng xem được.</p>
         <button class="dac" type="submit">Gửi hồi âm</button>
         <div class="ket-qua" id="ketQua" role="status"></div>
       </form></div>
@@ -220,6 +221,7 @@
       <p class="nhan">Lời chúc</p>
       <h2 id="h-chuc">Sổ lưu bút</h2>
       <div id="loiChuc"></div>
+      <button class="vien" id="nutChuc" type="button" hidden></button>
     </section>
 
     <section class="nhung nep ket" aria-labelledby="h-ket">
@@ -253,10 +255,11 @@
 <dialog id="xemAnh" aria-label="Xem ảnh"><header><p><span class="nhan tron">Cuộn phim</span><em>Khánh & Linh</em></p><button type="button" data-dong aria-label="Đóng">×</button></header>
   <figure><img alt="" draggable="false"><figcaption></figcaption></figure>
   <div class="di"><button type="button" data-di="-1" aria-label="Ảnh trước">‹</button><span id="soAnh" role="status"></span><button type="button" data-di="1" aria-label="Ảnh sau">›</button></div></dialog>
+<dialog id="bangChuc" aria-labelledby="h-dsChuc"><button class="dong" type="button" data-dong aria-label="Đóng">×</button><p class="nhan">Sổ lưu bút</p><h2 id="h-dsChuc"></h2><div id="dsChuc"></div></dialog>
 <dialog id="bangTem" aria-labelledby="h-bang"><div class="giay"><button class="dong" type="button" data-dong aria-label="Đóng">×</button>
   <p class="nhan">Thẻ tem</p><h2 id="h-bang">Gom đủ sáu con tem</h2><p class="doan">Chơi xong mỗi trò bạn có thêm một tem. Đủ sáu tem, máy sẽ in tặng bạn tấm ảnh bí mật ở cuối thiệp.</p><ul id="dsTem"></ul></div></dialog>
 <noscript><p style="padding:2rem;background:#fff">Thiệp cần bật JavaScript để hiển thị.</p></noscript>
-<script src="config.js?v=21"></script>
-<script src="script.js?v=21"></script>
+<script src="config.js?v=22"></script>
+<script src="script.js?v=22"></script>
 </body>
 </html>

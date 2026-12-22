@@ -645,12 +645,75 @@
     $("anhMac").append(khung(C.anhChinh, "ảnh"));
     C.trangPhuc.forEach((m) => { const i = the("i"); i.style.setProperty("--m", m.mau); $("mau").append(the("li", "", i, m.ten)); });
   } else $("kTrangPhuc").hidden = true;
-  const danChuc = (chu, ten) => {
-    $("loiChuc").querySelector(".trong")?.remove();
-    $("loiChuc").prepend(the("div", "giay-chuc", the("p", "", chu), the("p", "tay do", ten)));
+  // Sổ lưu bút: các lời chúc trôi lên rồi mờ đi, chạm giữ để dừng, nút bên dưới mở đủ danh sách
+  let dsChuc = [...C.loiChuc], chayChuc = null, dungLai = false, thayChuc = true;
+  const theChuc = (l) => the("div", "giay-chuc", the("p", "", l.chu), the("p", "tay do", l.ten));
+  const veChuc = () => {
+    const o = $("loiChuc"), n = $("nutChuc");
+    chayChuc = null;
+    o.classList.remove("troi"); o.style.height = "";
+    n.hidden = !dsChuc.length;
+    if (!dsChuc.length) { o.replaceChildren(the("div", "giay-chuc trong", "Lời chúc của bạn bè và người thân sẽ được dán ở đây.")); return; }
+    n.textContent = `Xem tất cả · ${dsChuc.length} lời chúc`;
+    const khoi = dsChuc.slice(0, 30).map((l) => the("div", "mieng", theChuc(l)));
+    o.replaceChildren(...khoi);
+    if (it || khoi.length < 3) { o.replaceChildren(...khoi.slice(0, 3)); return; } // một, hai lời chúc thì dán yên, chạy sẽ có lúc trống khung
+    o.classList.add("troi");
+    let cao = khoi.map((k) => k.offsetHeight);
+    const lon = Math.max(...cao), mot = cao.reduce((t, c) => t + c, 0);
+    const H = Math.min(420, Math.max(210, mot - lon));
+    // Ít lời chúc thì lặp lại cho đủ dài, để khung không có lúc nào trống
+    const lan = Math.ceil((H + lon) / mot);
+    for (let i = 1; i < lan; i++) dsChuc.slice(0, 30).forEach((l) => { const k = the("div", "mieng", theChuc(l)); k.setAttribute("aria-hidden", "true"); khoi.push(k); o.append(k); });
+    cao = Array.from({ length: lan }, () => cao).flat();
+    o.style.height = H + "px";
+    let y = 0;
+    const cho = cao.map((c) => (y += c) - c);
+    chayChuc = { khoi, cao, cho, H, L: mot * lan, lon, di: 0 };
+    datChuc();
   };
-  [...C.loiChuc].reverse().forEach((l) => danChuc(l.chu, l.ten));
-  if (!C.loiChuc.length) $("loiChuc").append(the("div", "giay-chuc trong", "Lời chúc của bạn bè và người thân sẽ được dán ở đây."));
+  const datChuc = () => {
+    const { khoi, cao, cho, H, L, lon, di } = chayChuc;
+    khoi.forEach((k, i) => {
+      const y = ((cho[i] - di + lon) % L + L) % L - lon; // từ -lon tới L - lon, ra khỏi mép trên thì vòng xuống dưới
+      const mo = Math.max(0, Math.min(1, (H - y) / 80, (y + cao[i]) / 80));
+      k.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`;
+      k.style.opacity = mo.toFixed(3);
+      k.style.visibility = mo ? "" : "hidden";
+    });
+  };
+  let lucChuc = 0;
+  const nhipChuc = (t) => {
+    const d = Math.min(50, t - lucChuc); lucChuc = t;
+    if (chayChuc && !dungLai && thayChuc) { chayChuc.di = (chayChuc.di + d * 0.026) % chayChuc.L; datChuc(); }
+    if (thayChuc) requestAnimationFrame(nhipChuc);
+  };
+  if (!it) {
+    requestAnimationFrame(nhipChuc);
+    if ("IntersectionObserver" in window) new IntersectionObserver((e) => {
+      const truoc = thayChuc; thayChuc = e[e.length - 1].isIntersecting;
+      if (thayChuc && !truoc) requestAnimationFrame(nhipChuc);
+    }).observe($("loiChuc"));
+  }
+  const dungChuc = (d) => { dungLai = d; };
+  $("loiChuc").addEventListener("pointerdown", () => dungChuc(true));
+  ["pointerup", "pointercancel"].forEach((t) => addEventListener(t, () => dungChuc(false)));
+  $("loiChuc").addEventListener("mouseenter", () => dungChuc(true));
+  $("loiChuc").addEventListener("mouseleave", () => dungChuc(false));
+  $("nutChuc").addEventListener("click", () => {
+    $("h-dsChuc").textContent = `${dsChuc.length} lời chúc`;
+    $("dsChuc").replaceChildren(...dsChuc.map(theChuc)); $("bangChuc").showModal(); $("bangChuc").scrollTop = 0;
+  });
+  const danChuc = (chu, ten) => { dsChuc = [{ chu, ten }, ...dsChuc.filter((l) => l.chu !== chu || l.ten !== ten)]; veChuc(); };
+  veChuc();
+  let rongChuc = 0; // chữ xuống dòng khác đi khi đổi bề ngang, hoặc khi thiệp vừa mở, nên phải đo lại
+  if ("ResizeObserver" in window) new ResizeObserver((e) => { const r = Math.round(e[0].contentRect.width); if (r && r !== rongChuc) { rongChuc = r; veChuc(); } }).observe($("loiChuc"));
+  document.fonts?.ready.then(veChuc);
+  if (C.noiNhanXacNhan) fetch(C.noiNhanXacNhan).then((r) => r.json()).then((j) => {
+    if (!Array.isArray(j.loiChuc)) return;
+    const co = new Set(dsChuc.map((l) => l.ten + "|" + l.chu));
+    dsChuc = [...dsChuc, ...j.loiChuc.filter((l) => l.ten && l.chu && !co.has(l.ten + "|" + l.chu))]; veChuc();
+  }).catch(() => {}); // không tải được thì vẫn giữ lời nhắn mặc định
 
   /* ---- Hồi âm ---- */
   const form = $("form"), kq = $("ketQua");
