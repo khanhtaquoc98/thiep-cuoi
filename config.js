@@ -87,7 +87,7 @@ window.THIEP = {
 
   // Link nhận xác nhận tham dự (cách tạo: xem README.md).
   // Để trống thì thiệp báo rõ là CHƯA gửi được.
-  noiNhanXacNhan: "",
+  noiNhanXacNhan: "https://script.google.com/macros/s/AKfycbxVBKqlI7p-jM2Yco3fUOBm7-BBf8Vl4ODpt17SPwWY3XYRzC7iiwESGTBhmx-Kz6L-Sw/exec",
   hanXacNhan: "", // ví dụ "10.06.2027"
 
   nhac: "", // ví dụ "images/nhac.mp3"; để trống thì không có nút nhạc

@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */ // chỉ xin quyền trên đúng file Sheet này
 // Dán toàn bộ vào Google Sheet > Tiện ích mở rộng > Apps Script.
 // Hồi âm và lời chúc được ghi vào tab "Hồi âm", tab này tự tạo ở lần gửi đầu tiên.
 function doPost(e) {
