@@ -13,7 +13,7 @@ window.THIEP = {
   nhaTrai: { cha: "Ông Phêrô Tạ Quang Điện", me: "Bà Maria Nguyễn Thị Âm" },
   nhaGai: { cha: "Ông Đặng Văn Dương", me: "Bà Maria Nguyễn Thị Vân" },
 
-  // Ảnh chân dung và một câu giới thiệu ngắn về mỗi người
+  // Ảnh chân dung và một câu giới thiệu ngắn về mỗi người (để trống thì không hiện)
   chanDung: {
     chuRe: { anh: "images/chu-re.jpg", gioiThieu: "" },
     coDau: { anh: "images/co-dau.jpg", gioiThieu: "" },

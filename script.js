@@ -309,7 +309,7 @@
   [["Chú rể", tenDu("chuRe"), C.nhaTrai, C.chanDung.chuRe, "re"], ["Cô dâu", tenDu("coDau"), C.nhaGai, C.chanDung.coDau, "dau"]].forEach(([vai, ten, nha, x, mau]) =>
     $("doi").append(the("div", "", polaroid(khung(x.anh, "ảnh " + vai.toLowerCase(), mau), vai), the("p", "nhan", vai), the("h3", "", ten),
       the("p", "", "Con ", ...conCua(nha.cha, "tên cha"), " và ", ...conCua(nha.me, "tên mẹ")),
-      the("p", x.gioiThieu ? "tay" : "", hoac(x.gioiThieu, "một câu giới thiệu")))));
+      x.gioiThieu ? the("p", "tay", x.gioiThieu) : "")));
   $("h-chuyen").append(C.chuyen.tieuDe || "Hành trình của hai đứa");
   $("chuyen").append(polaroid(khung(C.chuyen.anh, "ảnh"), C.chuyen.chuThich || "ngày ấy"),
     ...C.chuyen.doan.map((d, i) => the("p", d ? "" : "trong", hoac(d, `chuyện của hai bạn, đoạn ${i + 1}`))), the("p", "tay do", DOI));
@@ -330,12 +330,23 @@
     const soi = canh.map(() => { const g = svg("g", { class: "soi" }, ...["bong", "than-soi", "xoan"].map((c) => svg("line", { class: c }))); lop.append(g); return g; });
     const tay = svg("g", { class: "ban-tay" }, svg("path", { d: "M-1 0c-4-1-6 3-5 7l5 19-7-5c-5-3-9 2-5 6l15 17c7 7 22 5 26-4 4-10 4-16 2-23-1-5-7-5-8-1-1-6-8-6-9-1-1-6-8-6-9-1L4 3C3 1 1 0-1 0z" }));
     s.append(svg("defs", {}, mau("cucGo", "#efd6a4", "#c79c5b", "#8d6331"), mau("cucDo", "#c0405a", "#8a1730", "#4a0714")), long, lop, diem, nhom);
+    // Canh theo nét chữ thật chứ không theo khung chữ, để K và L nằm đúng tâm cúc
+    const canGiua = (t, chu) => {
+      const m = document.createElement("canvas").getContext("2d");
+      const dat = () => {
+        m.font = '500 22px "Playfair Display",Georgia,serif'; m.textAlign = "center";
+        const b = m.measureText(chu);
+        t.setAttribute("x", (b.actualBoundingBoxLeft - b.actualBoundingBoxRight) / 2);
+        t.setAttribute("y", (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2);
+      };
+      dat(); document.fonts?.load('500 22px "Playfair Display"', chu).then(dat, () => {});
+    };
     const cuc = dau.map((_, i) => {
       const chu = LON[i], r = chu ? 21 : 13;
       const g = svg("g", { class: "cuc", tabindex: 0, role: "button", "aria-label": `Cúc ${chu || i + 1}, dùng phím mũi tên để di chuyển` },
         svg("circle", { r: 27, fill: "transparent", class: "cham" }), svg("circle", { r, cx: 2.5, cy: 4, fill: "#5a2a1a", opacity: 0.3 }),
         svg("circle", { r, fill: `url(#${chu ? "cucDo" : "cucGo"})` }), svg("circle", { r: r - 3.5, fill: "none", stroke: chu ? "#e6c987" : "#8d6331", "stroke-width": 1 }));
-      if (chu) { const t = svg("text", { "text-anchor": "middle", y: 7, fill: "#f6ead6", "font-size": 24, "font-family": "Pinyon Script,cursive" }); t.textContent = chu; g.append(t); }
+      if (chu) { const t = svg("text", { "text-anchor": "middle", fill: "#fff6de", "font-size": 22, "font-weight": 500, "font-family": "Playfair Display,Georgia,serif" }); t.textContent = chu; g.append(t); canGiua(t, chu); }
       else [[-3.5, -3.5], [3.5, -3.5], [-3.5, 3.5], [3.5, 3.5]].forEach(([x, y]) => g.append(svg("circle", { cx: x, cy: y, r: 1.8, fill: "#4a2c10" })));
       nhom.append(g);
       return g;
