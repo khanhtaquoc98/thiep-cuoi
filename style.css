@@ -410,7 +410,7 @@ dialog::backdrop{background:rgb(30 0 6/.78)}
 .mat-dia{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 10px rgb(20 0 4/.5);animation:quay-dia 5s linear infinite paused;
 background:conic-gradient(from 20deg,transparent 0 8%,rgb(255 255 255/.24) 13%,transparent 19% 58%,rgb(255 255 255/.17) 63%,transparent 69%),repeating-radial-gradient(circle,#17120f 0 1.5px,#30271f 1.5px 2.5px)}
 .dia[aria-pressed=true] .mat-dia{animation-play-state:running}
-.mat-dia b{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--do-tuoi);box-shadow:0 0 0 1.5px #d9c9a0;font:400 .6rem/1 var(--but);color:#fff6de;white-space:nowrap}
+.mat-dia b{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--do-tuoi);box-shadow:0 0 0 1.5px #d9c9a0;box-sizing:border-box;padding-bottom:1.9px;font:500 .72rem/1 var(--hien);color:#fff6de;white-space:nowrap}
 .kim-dia{position:absolute;right:-9px;top:-9px;width:27px;height:40px;transform-origin:77% 14%;transform:rotate(-34deg);transition:transform .6s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 1px 1px rgb(20 0 4/.5))}
 .dia[aria-pressed=true] .kim-dia{transform:rotate(8deg)}
 .dia em{position:absolute;left:66px;top:50%;translate:0 -50%;padding:.5rem .75rem;border-radius:99px;background:var(--giay);color:var(--chu);font:600 .75rem/1 var(--nhan);white-space:nowrap;box-shadow:0 3px 9px rgb(30 0 6/.35);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}

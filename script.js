@@ -833,6 +833,7 @@
     let khachTat = false, tamAn = false;
     nhac.loop = true; nhac.volume = 0.6;
     dia.hidden = false;
+    dia.querySelector("b").textContent = C.chuRe[0] + C.coDau[0];
     dia.classList.toggle("cao", !!C.hienMungCuoi);
     const ve = () => { dia.setAttribute("aria-pressed", !nhac.paused); if (!nhac.paused) dia.classList.remove("moi"); };
     nhac.addEventListener("play", ve); nhac.addEventListener("pause", ve);
