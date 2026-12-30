@@ -403,3 +403,25 @@ dialog::backdrop{background:rgb(30 0 6/.78)}
 @media(max-height:710px){.vung-in{height:280px}.anh-in{width:168px;height:254px}.anh-in .anh{height:208px}.cong{top:52px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .ghi{font:italic 400 .85rem/1.5 var(--hien);margin:-.3rem 0 1rem;text-wrap:balance}
+
+/* Đĩa nhạc than: quay khi đang phát, cần kim hạ xuống mặt đĩa */
+.dia{position:fixed;z-index:20;left:max(8px,calc(50vw - 230px));bottom:calc(11px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;background:none;color:var(--giay);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dia.cao{bottom:calc(76px + env(safe-area-inset-bottom))}
+.mat-dia{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 10px rgb(20 0 4/.5);animation:quay-dia 5s linear infinite paused;
+background:conic-gradient(from 20deg,transparent 0 8%,rgb(255 255 255/.24) 13%,transparent 19% 58%,rgb(255 255 255/.17) 63%,transparent 69%),repeating-radial-gradient(circle,#17120f 0 1.5px,#30271f 1.5px 2.5px)}
+.dia[aria-pressed=true] .mat-dia{animation-play-state:running}
+.mat-dia b{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--do-tuoi);box-shadow:0 0 0 1.5px #d9c9a0;font:400 .6rem/1 var(--but);color:#fff6de;white-space:nowrap}
+.kim-dia{position:absolute;right:-9px;top:-9px;width:27px;height:40px;transform-origin:77% 14%;transform:rotate(-34deg);transition:transform .6s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 1px 1px rgb(20 0 4/.5))}
+.dia[aria-pressed=true] .kim-dia{transform:rotate(8deg)}
+.dia em{position:absolute;left:66px;top:50%;translate:0 -50%;padding:.5rem .75rem;border-radius:99px;background:var(--giay);color:var(--chu);font:600 .75rem/1 var(--nhan);white-space:nowrap;box-shadow:0 3px 9px rgb(30 0 6/.35);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.dia.moi em{opacity:1;visibility:visible}
+@keyframes quay-dia{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.mat-dia{animation:none}.kim-dia{transition:none}}
+.dia{transition:opacity .25s,visibility .25s,transform .3s;transform-origin:0 100%}.dia.nho{transform:scale(.78)}.dia.cat{opacity:0;visibility:hidden}
+
+/* Thư mời: giờ và thứ | ngày to | tháng và năm */
+.hang .ngay-gio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:.55rem auto .6rem;max-width:18.5rem;color:var(--chu);font-variant-numeric:lining-nums}
+.hang .ngay-gio p{margin:0;display:grid;gap:.2rem;color:inherit;white-space:nowrap}
+.hang .ngay-gio strong{font:500 1.2rem/1.2 var(--hien);font-variant-numeric:lining-nums}
+.hang .ngay-gio span{font:500 .85rem/1.3 var(--doc)}
+.hang .ngay-gio>b{font:500 3rem/1 var(--hien);font-variant-numeric:lining-nums;color:var(--do);min-width:5.2rem;margin:0;padding:.1rem .7rem .25rem;border:solid #cfc09a;border-width:0 1px}

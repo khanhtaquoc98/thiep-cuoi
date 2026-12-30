@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@500;600&family=Ms+Madi&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -243,9 +243,13 @@
 
 <button class="the-tem" id="theTem" type="button" aria-label="Thẻ tem, xem các trò chơi" hidden><span></span><div></div></button>
 <p class="bao" id="bao" role="status"></p>
+<button class="dia" id="nutNhac" type="button" aria-label="Nhạc nền" aria-pressed="false" hidden>
+  <span class="mat-dia"><b data-viet-tat></b></span>
+  <svg class="kim-dia" viewBox="0 0 30 44" aria-hidden="true"><path d="M23 6v18l-9 13" fill="none" stroke="#d9c9a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="6" r="5" fill="#b98f45" stroke="#fff6de" stroke-width="1.2"/><path d="m16.5 34-5 7.5" stroke="#fff6de" stroke-width="4.6" stroke-linecap="round"/></svg>
+  <em>Chạm để nghe nhạc</em>
+</button>
 <nav class="thanh" id="thanh" aria-label="Lối tắt" hidden>
-  <div class="cot"><a class="tron-nut" href="#xacNhan" aria-label="Gửi hồi âm"><svg><use href="#i-thu"/></svg></a>
-  <button class="tron-nut" id="nutNhac" type="button" aria-label="Nhạc nền" aria-pressed="false" hidden><svg><use href="#i-nhac"/></svg></button></div>
+  <div class="cot"><a class="tron-nut" href="#xacNhan" aria-label="Gửi hồi âm"><svg><use href="#i-thu"/></svg></a></div>
   <button id="tuChay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Tự chạy</span></button>
   <button type="button" id="nutQua" data-mo-qua><svg><use href="#i-qua"/></svg>Mừng cưới</button>
 </nav>
@@ -259,7 +263,7 @@
 <dialog id="bangTem" aria-labelledby="h-bang"><div class="giay"><button class="dong" type="button" data-dong aria-label="Đóng">×</button>
   <p class="nhan">Thẻ tem</p><h2 id="h-bang">Gom đủ sáu con tem</h2><p class="doan">Chơi xong mỗi trò bạn có thêm một tem. Đủ sáu tem, máy sẽ in tặng bạn tấm ảnh bí mật ở cuối thiệp.</p><ul id="dsTem"></ul></div></dialog>
 <noscript><p style="padding:2rem;background:#fff">Thiệp cần bật JavaScript để hiển thị.</p></noscript>
-<script src="config.js?v=23"></script>
-<script src="script.js?v=23"></script>
+<script src="config.js?v=24"></script>
+<script src="script.js?v=24"></script>
 </body>
 </html>

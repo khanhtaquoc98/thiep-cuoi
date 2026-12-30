@@ -132,7 +132,7 @@
   };
   veTem();
   // Rời bìa thì thẻ tem thu nhỏ để không che chữ, có tem mới thì chỉ nảy lên
-  const thuThe = () => $("theTem").classList.toggle("nho", scrollY > innerHeight * 0.4);
+  const thuThe = () => ["theTem", "nutNhac"].forEach((id) => $(id).classList.toggle("nho", scrollY > innerHeight * 0.4));
   addEventListener("scroll", thuThe, { passive: true });
   $("theTem").addEventListener("click", () => $("bangTem").showModal());
 
@@ -185,7 +185,6 @@
     if (bia.classList.contains("mo")) return;
     const a = $("anhIn");
     bia.classList.add("mo", "dang-in");
-    batNhac();
     if (!it) {
       // vé bay lên khe máy
       $("nutIn").animate([{ transform: getComputedStyle($("nutIn")).transform, opacity: 1 }, { transform: "translateY(-9.5rem) scaleY(.35)", opacity: 0 }], { duration: 560, easing: "cubic-bezier(.5,0,.8,.6)", fill: "forwards" });
@@ -220,7 +219,10 @@
   suKien.forEach((s) => {
     const d = docNgay(s.ngay);
     $("thuBuoi").append(the("div", "hang", the("h3", "", s.ten),
-      the("div", "", the("span", "nhan-nho", THU[d.getUTCDay()]), the("b", "", chuNgay(d, " · ")), the("span", "nhan-nho", hoac(s.gio, "giờ"))),
+      the("div", "ngay-gio",
+        the("p", "", the("strong", "", hoac(s.gio, "giờ")), the("span", "", THU[d.getUTCDay()])),
+        the("b", "", String(d.getUTCDate())),
+        the("p", "", the("strong", "", `Tháng ${d.getUTCMonth() + 1}`), the("span", "", String(d.getUTCFullYear())))),
       the("p", "", chuAm(d)), the("p", "noi", hoac([s.noi, s.diaChi].filter(Boolean).join(", "), "địa điểm"))));
   });
 
@@ -822,18 +824,33 @@
     chay = requestAnimationFrame(b); veNutChay();
   });
   // Đang điền hồi âm thì cất thanh nút đi cho đỡ che
-  if ("IntersectionObserver" in window) new IntersectionObserver(([d]) => $("thanh").classList.toggle("cat", d.isIntersecting), { rootMargin: "-45% 0px -45% 0px" }).observe($("xacNhan"));
+  if ("IntersectionObserver" in window) new IntersectionObserver(([d]) => ["thanh", "nutNhac"].forEach((id) => $(id).classList.toggle("cat", d.isIntersecting)), { rootMargin: "-45% 0px -45% 0px" }).observe($("xacNhan"));
   ["wheel", "touchstart", "keydown"].forEach((s) => addEventListener(s, (e) => { if (!e.target.closest?.("#tuChay")) dung(); }, { passive: true }));
 
-  /* ---- Nhạc (chỉ khi có file) ---- */
-  let nhac;
-  function batNhac() {
-    if (!C.nhac || nhac) return;
-    const n = $("nutNhac"), ve = () => n.setAttribute("aria-pressed", !nhac.paused);
-    nhac = new Audio(C.nhac); nhac.loop = true;
+  /* ---- Nhạc: đĩa than ở góc trái (chỉ khi có file) ---- */
+  if (C.nhac) {
+    const dia = $("nutNhac"), nhac = new Audio(C.nhac);
+    let khachTat = false, tamAn = false;
+    nhac.loop = true; nhac.volume = 0.6;
+    dia.hidden = false;
+    dia.classList.toggle("cao", !!C.hienMungCuoi);
+    const ve = () => { dia.setAttribute("aria-pressed", !nhac.paused); if (!nhac.paused) dia.classList.remove("moi"); };
     nhac.addEventListener("play", ve); nhac.addEventListener("pause", ve);
-    n.hidden = false;
-    n.addEventListener("click", () => { if (nhac.paused) nhac.play().catch(ve); else nhac.pause(); });
-    nhac.play().catch(ve);
+    nhac.addEventListener("error", () => { dia.hidden = true; });
+    // Trình duyệt thường chặn nhạc khi khách chưa chạm gì: thử phát ngay, bị chặn thì phát ở lần chạm đầu tiên
+    const CHAM = ["pointerup", "click", "keydown"];
+    const chamDau = (e) => { if (!e.target.closest?.("#nutNhac")) phat(); };
+    const phat = () => nhac.play().then(() => CHAM.forEach((t) => removeEventListener(t, chamDau, true)))
+      .catch(() => { if (!khachTat && nhac.paused) dia.classList.add("moi"); });
+    CHAM.forEach((t) => addEventListener(t, chamDau, true));
+    phat();
+    dia.addEventListener("click", () => {
+      khachTat = !nhac.paused;
+      if (khachTat) nhac.pause(); else phat();
+    });
+    // Khách khoá máy hoặc sang ứng dụng khác thì dừng, quay lại thì phát tiếp
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { tamAn = !nhac.paused; nhac.pause(); } else if (tamAn && !khachTat) phat();
+    });
   }
 })();
